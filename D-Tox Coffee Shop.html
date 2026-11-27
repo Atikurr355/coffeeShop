@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>D-Tox Coffee Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf6f0;--fg:#2b1d14;--card:#fff;--muted:#7a6656;--line:#e8dccf;--ac:#b5651d;--ac2:#4a2c17;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1a120c;--fg:#f3e8dc;--card:#261a12;--muted:#b5a190;--line:#3b2a1d;--ac:#e0914a;--ac2:#f3e8dc;--on:#1a120c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1a120c;--fg:#f3e8dc;--card:#261a12;--muted:#b5a190;--line:#3b2a1d;--ac:#e0914a;--ac2:#f3e8dc;--on:#1a120c}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Poppins',system-ui,sans-serif;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+h1,h2,h3,.brand{font-family:'Playfair Display',Georgia,serif;margin:0}
+.container{width:100%;max-width:1140px;margin:0 auto;padding:0 16px}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+section{padding:56px 0}
+.sec-title{text-align:center;font-size:2rem;margin-bottom:8px}
+.sub{text-align:center;color:var(--muted);margin:0 0 28px}
+.navbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+.navbar .container{display:flex;align-items:center;gap:14px;height:60px}
+.brand{font-size:1.4rem;color:var(--ac);text-decoration:none;margin-right:auto}
+.navbar a.l{color:var(--fg);text-decoration:none;font-size:.9rem}
+.navlinks{display:flex;gap:16px}
+@media(max-width:700px){.navlinks{display:none}}
+.btn{border:0;border-radius:999px;padding:9px 18px;font:inherit;font-weight:600;cursor:pointer;background:var(--ac);color:var(--on);text-decoration:none;display:inline-block}
+.btn.o{background:transparent;color:var(--ac);border:2px solid var(--ac)}
+.btn.sm{padding:6px 14px;font-size:.85rem}
+.ico{background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:1rem}
+.cartbtn{position:relative}
+.cnt{position:absolute;top:-6px;right:-6px;background:var(--ac);color:var(--on);border-radius:999px;font-size:.7rem;min-width:18px;height:18px;line-height:18px;text-align:center}
+.hero{background:linear-gradient(135deg,#3b1f0e,#7a4420 55%,#c8843c);color:#fff;padding:72px 0;position:relative;overflow:hidden}
+.hero .container{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.hero .t{flex:1 1 320px}
+.hero h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.1}
+.hero p{max-width:480px;opacity:.9}
+.hero .art{flex:1 1 220px;font-size:7rem;text-align:center;filter:drop-shadow(0 10px 20px #0006)}
+.tag{display:inline-block;background:#ffffff26;border-radius:999px;padding:4px 14px;font-size:.8rem;margin-bottom:12px}
+.poster{border-radius:18px;padding:26px;color:#fff;min-height:190px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.poster .big{position:absolute;right:10px;top:0;font-size:5.5rem;opacity:.25}
+.poster h3{font-size:1.5rem}
+.p1{background:linear-gradient(135deg,#6b3a1a,#b5651d)}.p2{background:linear-gradient(135deg,#a8281c,#e8643a)}.p3{background:linear-gradient(135deg,#1f4d3a,#3f8a64)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:6px 16px;cursor:pointer;font:inherit;font-size:.9rem}
+.chip.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.search{display:block;margin:0 auto 24px;max-width:360px}
+.form-control{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font:inherit}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.card .em{font-size:3.2rem;text-align:center}
+.card h3{font-size:1.1rem}.card .d{color:var(--muted);font-size:.85rem;flex:1}
+.card .f{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.price{font-weight:600;color:var(--ac)}
+.badge{font-size:.7rem;background:var(--line);border-radius:6px;padding:2px 8px;align-self:flex-start}
+.empty{text-align:center;color:var(--muted);grid-column:1/-1}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.info ul{list-style:none;padding:0;margin:0 0 16px}.info li{padding:6px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:10px}
+.map{width:100%;height:320px;border:0;border-radius:16px;background:var(--line)}
+.form-grid{display:grid;gap:10px}
+.perks{background:var(--card);border-block:1px solid var(--line)}
+.perk{text-align:center}.perk b{display:block;font-size:2rem}
+footer{background:var(--ac2);color:var(--bg);text-align:center;padding:28px 16px}
+.ov{position:fixed;inset:0;background:#0008;z-index:40;display:none}
+.ov.show{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);z-index:50;transform:translateX(100%);transition:.25s;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.drawer.show{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid var(--line)}
+.db{flex:1;overflow:auto;padding:12px 16px}
+.df{padding:16px;border-top:1px solid var(--line)}
+.ci{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.ci .n{flex:1;font-size:.9rem}
+.q{display:flex;align-items:center;gap:6px}.q button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+.sum{display:flex;justify-content:space-between;font-size:.9rem;padding:2px 0}.sum.t{font-weight:600;font-size:1.05rem}
+.modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.show{display:flex}
+.mb{background:var(--bg);border-radius:18px;padding:22px;width:min(440px,100%);max-height:90vh;overflow:auto}
+label{font-size:.85rem;font-weight:600;display:block;margin-bottom:3px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ac2);color:var(--bg);padding:10px 20px;border-radius:999px;z-index:80;opacity:0;pointer-events:none;transition:.25s;font-size:.9rem}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<nav class="navbar"><div class="container">
+<a class="brand" href="#home">☕ D-Tox</a>
+<div class="navlinks"><a class="l" href="#offers">Offers</a><a class="l" href="#menu">Menu</a><a class="l" href="#reserve">Reserve</a><a class="l" href="#contact">Find Us</a></div>
+<button class="ico" id="theme" title="Toggle theme">🌓</button>
+<button class="ico cartbtn" id="openCart" title="Cart">🛒<span class="cnt" id="cnt">0</span></button>
+</div></nav>
+
+<header class="hero" id="home"><div class="container">
+<div class="t"><span class="tag">Coffee · Pizza · Good Vibes</span>
+<h1>Detox your day with D-Tox Coffee</h1>
+<p>Freshly brewed coffee and hot, cheesy pizza, served in the heart of Sonargaon. Dine in, pick up, or get it delivered.</p>
+<a class="btn" href="#menu">Order Now</a> <a class="btn o" style="color:#fff;border-color:#fff" href="#contact">Visit Us</a></div>
+<div class="art">☕🍕</div>
+</div></header>
+
+<section id="offers"><div class="container">
+<h2 class="sec-title">Today’s Specials</h2><p class="sub">Posters straight from our counter</p>
+<div class="row">
+<div class="poster p1"><span class="big">☕</span><small>MORNING DEAL</small><h3>Buy 1 Latte, Get 1 Cookie Free</h3><small>6 AM – 11 AM</small></div>
+<div class="poster p2"><span class="big">🍕</span><small>PIZZA NIGHT</small><h3>Any Large Pizza + Cold Coffee ৳899</h3><small>Every Friday</small></div>
+<div class="poster p3"><span class="big">🎉</span><small>FRIENDS COMBO</small><h3>2 Pizzas + 4 Coffees ৳1,999</h3><small>Dine-in only</small></div>
+</div></div></section>
+
+<section id="menu" style="background:var(--card)"><div class="container">
+<h2 class="sec-title">Our Menu</h2><p class="sub">Tap + to add to your cart</p>
+<div class="chips" id="chips"></div>
+<input class="form-control search" id="q" placeholder="Search coffee, pizza…">
+<div class="row" id="grid"></div>
+</div></section>
+
+<section class="perks"><div class="container"><div class="row">
+<div class="perk"><b>🌱</b>Fresh beans daily</div><div class="perk"><b>🔥</b>Stone-baked pizza</div><div class="perk"><b>🛵</b>Fast delivery</div><div class="perk"><b>📶</b>Free Wi-Fi</div>
+</div></div></section>
+
+<section id="reserve"><div class="container" style="max-width:520px">
+<h2 class="sec-title">Reserve a Table</h2><p class="sub">Planning a get-together? Book ahead.</p>
+<form class="form-grid" id="rf">
+<input class="form-control" id="rn" placeholder="Your name" required>
+<input class="form-control" id="rp" placeholder="Phone (01XXXXXXXXX)" pattern="01[0-9]{9}" required>
+<input class="form-control" id="rd" type="datetime-local" required>
+<input class="form-control" id="rg" type="number" min="1" max="20" value="2" required>
+<button class="btn">Book Table</button>
+</form></div></section>
+
+<section id="contact" style="background:var(--card)"><div class="container">
+<h2 class="sec-title">Find Us</h2><p class="sub">Come say hi</p>
+<div class="info">
+<div>
+<h3>📍 Address</h3>
+<p>D-Tox Coffee Shop<br>Hundred Plaza, Mograpara, Chowrasta,<br>Sonargaon, Narayanganj</p>
+<h3>🕒 Opening Hours</h3>
+<ul><li><span>Saturday – Thursday</span><span>8:00 AM – 11:00 PM</span></li><li><span>Friday</span><span>3:00 PM – 11:30 PM</span></li></ul>
+<a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hundred+Plaza+Mograpara+Chowrasta+Sonargaon+Narayanganj">Get Directions</a>
+</div>
+<iframe class="map" title="D-Tox location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Hundred+Plaza+Mograpara+Chowrasta+Sonargaon+Narayanganj&output=embed"></iframe>
+</div></div></section>
+
+<footer><b class="brand" style="color:inherit">D-Tox Coffee Shop</b><br><small>Hundred Plaza, Mograpara, Chowrasta, Sonargaon, Narayanganj<br>© 2026 D-Tox. All rights reserved.</small></footer>
+
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer">
+<div class="dh"><h3>Your Cart</h3><button class="ico" id="closeCart">✕</button></div>
+<div class="db" id="items"></div>
+<div class="df"><div class="sum"><span>Subtotal</span><span id="sub">৳0</span></div><div class="sum t"><span>Total</span><span id="tot">৳0</span></div>
+<button class="btn" style="width:100%;margin-top:10px" id="checkout">Checkout</button></div>
+</aside>
+
+<div class="modal" id="modal"><div class="mb" id="mb">
+<h3>Place Your Order</h3>
+<form class="form-grid" id="of" style="margin-top:12px">
+<div><label>Name</label><input class="form-control" id="on" required></div>
+<div><label>Phone</label><input class="form-control" id="op" pattern="01[0-9]{9}" placeholder="01XXXXXXXXX" required></div>
+<div><label>Order type</label><select class="form-control" id="ot"><option value="dine">Dine-in</option><option value="pick">Pickup</option><option value="del">Home delivery (+৳60)</option></select></div>
+<div id="adw" style="display:none"><label>Delivery address</label><textarea class="form-control" id="oa" rows="2"></textarea></div>
+<div><label>Payment</label><select class="form-control" id="opay"><option>Cash</option><option>bKash</option><option>Nagad</option></select></div>
+<div><label>Note (optional)</label><input class="form-control" id="onote" placeholder="Less sugar, extra cheese…"></div>
+<div class="sum t"><span>Total</span><span id="mt"></span></div>
+<button class="btn">Confirm Order</button>
+<button class="btn o" type="button" id="mx">Cancel</button>
+</form></div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const MENU=[
+{id:1,n:'Espresso',c:'Coffee',p:120,e:'☕',d:'Bold, rich single shot'},
+{id:2,n:'Cappuccino',c:'Coffee',p:180,e:'☕',d:'Espresso with silky milk foam'},
+{id:3,n:'Caffè Latte',c:'Coffee',p:200,e:'🥛',d:'Smooth espresso with steamed milk'},
+{id:4,n:'Mocha',c:'Coffee',p:220,e:'🍫',d:'Coffee meets dark chocolate'},
+{id:5,n:'Caramel Macchiato',c:'Coffee',p:240,e:'🍯',d:'Vanilla, milk, espresso, caramel drizzle'},
+{id:6,n:'Iced Americano',c:'Cold',p:170,e:'🧊',d:'Chilled and refreshing'},
+{id:7,n:'Cold Coffee',c:'Cold',p:200,e:'🥤',d:'Creamy blended coffee'},
+{id:8,n:'Coffee Frappé',c:'Cold',p:260,e:'🍨',d:'Ice-blended with whipped cream'},
+{id:9,n:'Margherita Pizza',c:'Pizza',p:450,e:'🍕',d:'Tomato, mozzarella, fresh basil'},
+{id:10,n:'Chicken Supreme',c:'Pizza',p:620,e:'🍕',d:'Chicken, peppers, olives, cheese'},
+{id:11,n:'BBQ Chicken Pizza',c:'Pizza',p:650,e:'🍕',d:'Smoky BBQ sauce, grilled chicken'},
+{id:12,n:'Beef Pepperoni',c:'Pizza',p:700,e:'🍕',d:'Loaded with spicy pepperoni'},
+{id:13,n:'Veggie Delight',c:'Pizza',p:500,e:'🥦',d:'Mushroom, capsicum, corn, onion'},
+{id:14,n:'Club Sandwich',c:'Snacks',p:250,e:'🥪',d:'Chicken, egg, veggies, toasted'},
+{id:15,n:'French Fries',c:'Snacks',p:150,e:'🍟',d:'Crispy and salted'},
+{id:16,n:'Chicken Burger',c:'Snacks',p:280,e:'🍔',d:'Juicy patty, cheese, house sauce'},
+{id:17,n:'Choco Brownie',c:'Dessert',p:180,e:'🍰',d:'Warm, fudgy, chocolatey'}
+];
+const CATS=['All',...new Set(MENU.map(m=>m.c))];
+const $=id=>document.getElementById(id);
+const tk=n=>'৳'+n.toLocaleString('en-US');
+let cat='All',cart={};
+try{cart=JSON.parse(localStorage.getItem('dtox_cart')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('dtox_cart',JSON.stringify(cart))}catch(e){}}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2000)}
+
+function chips(){$('chips').innerHTML=CATS.map(c=>`<button class="chip ${c===cat?'on':''}" data-c="${c}">${c}</button>`).join('')}
+$('chips').onclick=e=>{if(e.target.dataset.c){cat=e.target.dataset.c;chips();grid()}};
+$('q').oninput=grid;
+function grid(){
+ const s=$('q').value.trim().toLowerCase();
+ const l=MENU.filter(m=>(cat==='All'||m.c===cat)&&(m.n+m.d).toLowerCase().includes(s));
+ $('grid').innerHTML=l.length?l.map(m=>`<div class="card"><div class="em">${m.e}</div><span class="badge">${m.c}</span><h3>${m.n}</h3><div class="d">${m.d}</div><div class="f"><span class="price">${tk(m.p)}</span><button class="btn sm" data-a="${m.id}">+ Add</button></div></div>`).join(''):'<p class="empty">No items found.</p>';
+}
+$('grid').onclick=e=>{const id=e.target.dataset.a;if(id){cart[id]=(cart[id]||0)+1;draw();toast('Added to cart')}};
+
+const total=()=>Object.entries(cart).reduce((s,[id,q])=>s+MENU.find(m=>m.id==id).p*q,0);
+function draw(){
+ save();
+ const ids=Object.keys(cart);
+ $('cnt').textContent=ids.reduce((s,i)=>s+cart[i],0);
+ $('items').innerHTML=ids.length?ids.map(id=>{const m=MENU.find(x=>x.id==id);return `<div class="ci"><span style="font-size:1.6rem">${m.e}</span><div class="n">${m.n}<br><small class="price">${tk(m.p*cart[id])}</small></div><div class="q"><button data-m="${id}">−</button><span>${cart[id]}</span><button data-p="${id}">+</button></div></div>`}).join(''):'<p class="empty" style="padding:30px 0">Your cart is empty.</p>';
+ $('sub').textContent=$('tot').textContent=tk(total());
+}
+$('items').onclick=e=>{const d=e.target.dataset;if(d.p)cart[d.p]++;if(d.m&&--cart[d.m]<=0)delete cart[d.m];draw()};
+
+function drawer(o){$('drawer').classList.toggle('show',o);$('ov').classList.toggle('show',o)}
+$('openCart').onclick=()=>drawer(true);$('closeCart').onclick=$('ov').onclick=()=>{drawer(false);$('modal').classList.remove('show')};
+
+const fee=()=>$('ot').value==='del'?60:0;
+function mt(){$('mt').textContent=tk(total()+fee());$('adw').style.display=fee()?'block':'none';$('oa').required=!!fee()}
+$('ot').onchange=mt;
+$('checkout').onclick=()=>{if(!Object.keys(cart).length)return toast('Add something first');mt();$('modal').classList.add('show');$('ov').classList.add('show')};
+$('mx').onclick=()=>{$('modal').classList.remove('show');$('ov').classList.remove('show')};
+
+$('of').onsubmit=e=>{
+ e.preventDefault();
+ const id='DT'+Date.now().toString().slice(-6);
+ const lines=Object.entries(cart).map(([i,q])=>q+' × '+MENU.find(m=>m.id==i).n);
+ const order={id,name:$('on').value,phone:$('op').value,type:$('ot').value,addr:$('oa').value,pay:$('opay').value,note:$('onote').value,lines,total:total()+fee(),at:new Date().toISOString()};
+ try{const h=JSON.parse(localStorage.getItem('dtox_orders')||'[]');h.push(order);localStorage.setItem('dtox_orders',JSON.stringify(h))}catch(x){}
+ const mb=$('mb');mb.innerHTML='<div style="text-align:center"><div style="font-size:3rem">🎉</div><h3>Order Placed!</h3><p>Thank you, <b id="cn"></b>. Your order number is <b>'+id+'</b>.</p><p style="color:var(--muted);font-size:.9rem" id="cl"></p><p><b>Total: '+tk(order.total)+'</b> · '+order.pay+'</p><button class="btn" id="done">Done</button></div>';
+ $('cn').textContent=order.name;$('cl').textContent=lines.join(', ');
+ cart={};draw();drawer(false);
+ $('done').onclick=()=>location.reload();
+};
+
+$('rf').onsubmit=e=>{e.preventDefault();toast('Table booked for '+$('rn').value+' — we’ll call to confirm');e.target.reset()};
+$('theme').onclick=()=>{const r=document.documentElement,d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);r.dataset.theme=d?'light':'dark'};
+chips();grid();draw();
+</script>
+</body>
+</html>
